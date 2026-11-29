@@ -5,6 +5,27 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 0.1.0 (63)</title>
+        <description><![CDATA[<h3>核心能力升级</h3>
+<ul>
+<li>连接级 Smart 策略组无感切换：按目标站点记录延迟与亲和节点（1,000 站点有界 LRU），主节点报错零等待切换、慢主节点自动触发阶梯并发接力（Hedged Dial），大幅减少卡顿与断流</li>
+<li>原生 HTTP/2 MITM 支持：TLS ALPN 升级为 h2 与 http/1.1 双协商，HTTP/2 流完整支持重写、脚本、L7 分流与抓包</li>
+<li>MITM 压缩响应体自动解压重写：响应体 Body 重写现已支持 gzip、deflate、Brotli（br）与 zstd 自动解压，现代压缩接口重写稳定生效</li>
+<li>macOS 原生 System Extension 架构回归：重新嵌入 VelaTunnel 系统扩展与 Developer ID 描述文件，隧道路由改为系统原生默认路由 + fake-ip DNS</li>
+</ul>
+<h3>体验与问题修复</h3>
+<ul>
+<li>修复启动隧道时短暂弹出「核心服务未运行（The request timed out）」误报横幅的问题</li>
+<li>修复启动隧道及切换策略组节点后，概览页「出站 IP」仍停留在启动前直连 IP（显示中国）未刷新的问题</li>
+<li>修复发版脚本传入纯文本更新说明时被折叠为单行提示的问题，支持清晰的分节更新列表展示</li>
+</ul>]]></description>
+        <pubDate>Sun, 29 Nov 2026 04:32:37 UTC</pubDate>
+        <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+        <sparkle:version>63</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v0.1.0-63/Vela-0.1.0-63.dmg" length="68343299" type="application/octet-stream" sparkle:edSignature="31u88Lz5JkSzSQ/prRgb66TzHOfiNyiYpQfFz2UmloJhIa1LGhFQAG43E8bF3dTSvHFV5x2BNuxk255aUD8nAA=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 0.1.0 (62)</title>
         <description><![CDATA[<p>Vela 0.1.0（build 62）发布。</p>]]></description>
         <pubDate>Sun, 29 Nov 2026 03:45:32 UTC</pubDate>
