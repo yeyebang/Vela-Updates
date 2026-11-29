@@ -5,6 +5,20 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 1.0.0 (69)</title>
+        <description><![CDATA[<p>🎉 **Vela 1.0.0 (Build 69) — 视觉全面统一**</p>
+<ul>
+<li>**全新统一视觉体系**：重构侧边栏导航、极光概览页、图形化规则编辑器、活动与进程查漏视图、节点页与设置页，交互更清晰、层次更统一</li>
+<li>**原生 macOS 系统级 VPN 稳定运行**：`VelaTunnel` System Extension 原生接入「系统设置 → VPN」，内置 `PacketBridge` 53 端口 DNS 劫持与原生 `sendProviderMessage` IPC 通信</li>
+<li>**完整策略引擎与订阅能力**：支持 Surge 风格规则与作用域、SUBNET Wi-Fi 感知策略组、渐进式并发测速，以及 Clash / Surge / V2Ray / Subconverter 订阅自动转换与本地缓存</li>
+</ul>]]></description>
+        <pubDate>Sun, 29 Nov 2026 18:59:25 UTC</pubDate>
+        <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+        <sparkle:version>69</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v1.0.0-69/Vela-1.0.0-69.dmg" length="52423739" type="application/octet-stream" sparkle:edSignature="9uxHpPQapI2cDtgvdfLMwcbAnxX8X5wuuiJ9BwGZI5nbd8vDiq/SN6kEJW4+QFP0EzQAgZ4I39YnUG+Cv2FKCA=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 1.0.0 (68)</title>
         <description><![CDATA[<p>🎉 **Vela 1.0.0 正式发布（Build 68）**</p>
 <ul>
