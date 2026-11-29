@@ -5,6 +5,15 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 0.1.0 (62)</title>
+        <description><![CDATA[<p>Vela 0.1.0（build 62）发布。</p>]]></description>
+        <pubDate>Sun, 29 Nov 2026 03:45:32 UTC</pubDate>
+        <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+        <sparkle:version>62</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v0.1.0-62/Vela-0.1.0-62.dmg" length="68245129" type="application/octet-stream" sparkle:edSignature="PJH0TrQDzzvQ280PJl5/fCPjUa4Rza0kx2gPJNF05xDFEaIi+AOwUUbVM3LS35e7ZGqDouoa1G2bWNo7LjsPAA=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 0.1.0 (61)</title>
         <description><![CDATA[<ul>
 <li>修复「订阅节点」列表混入策略组（`AdobeAI`/`ChatGPT`/`Claude` 等 0 节点条目）的问题：过滤 mihomo 内部 `compatible` 策略组包装器，只显示真实节点订阅</li>
