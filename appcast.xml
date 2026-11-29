@@ -5,6 +5,26 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 0.1.0 (64)</title>
+        <description><![CDATA[<h3>macOS 原生 VPN 全面接管</h3>
+<ul>
+<li>本地 HTTP 控制面（127.0.0.1:16160）现已直接内嵌进 VelaTunnel 原生 System Extension，通过 libVelaCore.a 启动，彻底摆脱对外部 root 守护进程 veladev 的依赖</li>
+<li>首次启动 Vela 自动激活系统扩展并在「系统设置 → VPN」中安装 Vela 原生 VPN 配置，隧道启停直接联动系统原生 VPN 开关</li>
+<li>老用户无痛一键迁移：检测到本机残留旧版后台服务时，概览页提供「一键迁移至原生 VPN」按钮，自动安全停用并移除旧服务，全程零命令行且自动继承你的全部节点、订阅与规则</li>
+<li>完整保留所有现有 UI 能力：节点管理、策略组切换、规则编辑、订阅更新、MITM 解密重写、抓包重放、测速、流量统计与出站 IP 探测均 100% 可用</li>
+</ul>
+<h3>核心引擎能力</h3>
+<ul>
+<li>连接级 Smart 策略组无感切换：按目标站点记录延迟与亲和节点（1,000 站点有界 LRU），主节点报错零等待切换、慢主节点自动触发阶梯并发接力（Hedged Dial）</li>
+<li>原生 HTTP/2 MITM 支持与 gzip / deflate / Brotli / zstd 压缩响应体自动解压重写</li>
+</ul>]]></description>
+        <pubDate>Sun, 29 Nov 2026 05:09:05 UTC</pubDate>
+        <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
+        <sparkle:version>64</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v0.1.0-64/Vela-0.1.0-64.dmg" length="68587334" type="application/octet-stream" sparkle:edSignature="rTHjTBitUErdVnaZwE7csiCvqvnr4amnlMVsD/VzYytEZ4gByphyus5LNjiGWpZQCJmQTo5NuAazF/0v0aPGCg=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 0.1.0 (63)</title>
         <description><![CDATA[<h3>核心能力升级</h3>
 <ul>
