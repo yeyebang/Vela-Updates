@@ -5,6 +5,21 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 1.0.0 (68)</title>
+        <description><![CDATA[<p>🎉 **Vela 1.0.0 正式发布（Build 68）**</p>
+<ul>
+<li>**纯原生 macOS 系统级 VPN 架构**：通过 `VelaTunnel` System Extension（`NEPacketTunnelProvider`）原生接入「系统设置 → VPN」，支持系统开关启停与生命周期托管，彻底告别独立 root 守护进程与残留路由冲突</li>
+<li>**完整 NE 数据面与控制面闭环**：补齐 `PacketBridge` 53 端口 DNS 劫持（fake-ip / 上游解析）与原生 `sendProviderMessage` IPC 通信权限，实时展示流量速率、活跃连接、规则决策与出站 IP</li>
+<li>**全新视觉与极光概览页**：全新 Vela 应用图标、极光概览卡片、优化后的菜单栏快捷面板、简洁节点页与规则视图</li>
+<li>**全功能策略引擎**：支持 Surge 风格规则与作用域、SUBNET Wi-Fi 感知策略组、多配置文件切换、独立双栏仪表盘、自定义 Panel 面板、渐进式并发测速、以及 Clash / Surge / V2Ray / Subconverter 订阅自动转换与本地缓存</li>
+</ul>]]></description>
+        <pubDate>Sun, 29 Nov 2026 18:06:55 UTC</pubDate>
+        <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+        <sparkle:version>68</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v1.0.0-68/Vela-1.0.0-68.dmg" length="52124785" type="application/octet-stream" sparkle:edSignature="yV0l84l6Mwk9xOLBq5gkmHdNPFPKQIUCZ57cBDdvW99HJbhoMXcdSI9559QUg8jgkGumAjuV+DRtUayXR1APBQ=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 0.1.0 (65)</title>
         <description><![CDATA[<h3>纯原生 macOS VPN 架构重塑</h3>
 <ul>
