@@ -5,6 +5,21 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 1.1.0 (74)</title>
+        <description><![CDATA[<ul>
+<li>Go 内核防撞自愈：自动消除订阅源与策略组同名冲突（如 duplicate provider name）并去重策略组 use 引用，从根源避免隧道启动失败</li>
+<li>Velaer 2.0 界面重设计：居中极光 Lottie 球体 Hero、等高三列任务卡、悬浮输入坞与思考过程时间线，切换页面持续保留对话</li>
+<li>动效升级：引入 Lottie 极光动效，替换右上角原生加载转圈为极光加载胶囊</li>
+<li>中英双语支持：设置 → 通用新增「跟随系统 / 简体中文 / English」实时切换，并补全系统/更新弹窗本地化配置</li>
+<li>活动页与弹窗修复：固定活动流水行高消除挤压重叠，报错弹窗补全详细错误正文</li>
+</ul>]]></description>
+        <pubDate>Thu, 03 Dec 2026 05:38:35 UTC</pubDate>
+        <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+        <sparkle:version>74</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v1.1.0-74/Vela-1.1.0-74.dmg" length="55112056" type="application/octet-stream" sparkle:edSignature="1pZWZNaf8tjpaXGarfaEHATvF3Qtodue5Oc2oEMk/Yuvo+npwhY4DF68WtWvWTGr6fYKjW/Pw77Rrs8hu+LBAQ=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 1.1.0 (73)</title>
         <description><![CDATA[<ul>
 <li>隧道稳定性全面加固：修复启停锁竞争与快速失败盲区，新增 6 项隧道健康自检与「一键修复并重连」</li>
