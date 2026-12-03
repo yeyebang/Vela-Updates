@@ -5,6 +5,21 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 1.1.0 (73)</title>
+        <description><![CDATA[<ul>
+<li>隧道稳定性全面加固：修复启停锁竞争与快速失败盲区，新增 6 项隧道健康自检与「一键修复并重连」</li>
+<li>Velaer 升级至 Patch v2 / 2.0：支持整体策略组与规则体检、4 块可勾选预览、自动备份与一键无损回滚，并在切换侧边栏页面时持久保留对话与输入状态</li>
+<li>设置页响应式适配：大窗口下卡片网格自适应列数等宽铺满，详情子页居中排布</li>
+<li>iCloud Drive 双向同步升级：支持时间戳冲突检测与自动备份，完整保留 Mac 独有进程规则</li>
+<li>策略组内直接查看与增删归属规则；活动页新增「定格」与右键交互式快速分流</li>
+</ul>]]></description>
+        <pubDate>Thu, 03 Dec 2026 02:50:45 UTC</pubDate>
+        <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+        <sparkle:version>73</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v1.1.0-73/Vela-1.1.0-73.dmg" length="53769759" type="application/octet-stream" sparkle:edSignature="LbjutG27El75Iz+JJZ0GhdBN6ni+bUmnVkKeub+s5DZ4w4kdAEfjtoK2AUCjGTsIshdnoru4qlMftb/wops3Cw=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 1.0.0 (69)</title>
         <description><![CDATA[<p>🎉 **Vela 1.0.0 (Build 69) — 视觉全面统一**</p>
 <ul>
