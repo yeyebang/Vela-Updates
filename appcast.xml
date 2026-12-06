@@ -5,6 +5,22 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 1.1.0 (76)</title>
+        <description><![CDATA[<h3>Vela 1.1.0 · build 76</h3>
+<ul>
+<li>隧道连接稳定性加固：重做连接状态机，启动隧道不再长时间卡在「正在连接…」；失败时如实给出原因，不再停在无反馈的等待态</li>
+<li>新增「隧道稳定性自检与一键修复」（诊断页）：一次排查系统扩展激活态、重复 VPN 配置、其他 VPN 冲突、目录权限与系统断开记录，出错时可一键复位并重连；概览页告警条旁也提供「打开扩展设置」直达入口</li>
+<li>新增原生全量应用扫描器：递归扫描全部 .app（含「应用程序」下的嵌套子目录，如 Adobe Bridge / Photoshop / Setapp / JetBrains），并覆盖 ~/Applications、CoreServices、Spotlight 索引与当前运行的 GUI 应用；使用 macOS 本地化显示名，支持中英文双语搜索（搜「终端」或「Terminal」都能命中），并可手动指定 .app 路径补录</li>
+<li>Velaer 修复：全量策略审计不再因请求体过大触发 HTTP 413 —— 本地策略输出改为紧凑格式，请求体设硬预算（消息 56KB / 紧急压缩 24KB / 单次工具输出 20KB），网关仍回 413 时自动激进压缩并重试一次；超限时给出明确提示而非泛化报错</li>
+<li>性能优化：窗口失焦或空闲时自动降频轮询（概览页前台 10s / 后台 20s，规则统计、应用列表与策略列表按更长周期后台刷新），极光背景改为 10fps 离屏合成，Lottie 动画加内存缓存并在不可见或开启「减少动态效果」时自动暂停</li>
+</ul>]]></description>
+        <pubDate>Sun, 06 Dec 2026 04:59:31 UTC</pubDate>
+        <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+        <sparkle:version>76</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v1.1.0-76/Vela-1.1.0-76.dmg" length="55141281" type="application/octet-stream" sparkle:edSignature="xk3LhC6IJnPKgooj3NL2RoZAUyj6CkF7doQKVA3kjrwAZKTuQ10fjmcgvSnxBIFfPirnC/JUWL/WlchSEnOvDg=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 1.1.0 (74)</title>
         <description><![CDATA[<ul>
 <li>Go 内核防撞自愈：自动消除订阅源与策略组同名冲突（如 duplicate provider name）并去重策略组 use 引用，从根源避免隧道启动失败</li>
