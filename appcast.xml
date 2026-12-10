@@ -5,6 +5,39 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 1.2.0 (79)</title>
+        <description><![CDATA[<h3>Vela 1.2.0 · build 79</h3>
+<ul>
+<li>双层策略协同引擎（应用层 ↔ 通用层）：应用程序专属策略新增三种协同模式 ——「细则优先 + 继承通用层」（先走应用细则、再复用通用层规则、仍未命中时优先走应用专属兜底）、「整应用强制锁定」（跳过通用层业务规则，同时为回环与局域网地址保留直连安全兜底）与「完全跟随通用层」；自动合并去重旧版同应用重复作用域，粘贴完整 URL 时自动提取主机域名</li>
+<li>Shadowrocket 风格多规则方案切换（底层节点池共用）：策略中心顶部新增规则方案切换栏，支持从「标准日常 / 极简空白」模板新建方案、重命名、删除与一键切换，并自动同步当前所有节点与订阅链接，可选继承并语义对齐本机已配置的应用策略</li>
+<li>第三方策略智能无损导入 v2（Surge / Quantumult X / Shadowrocket / Clash / .list）：导入时自动识别桌面 GUI 应用规则并升维归类至第二层「应用程序」（同时保留 curl/git/ssh 等 CLI 工具在通用层并支持手动退回）；支持独立规则套与合并模式下的外部策略名交互映射（含一键新建同名组）、两列/单列 `.list` 目标规则选组与远程 `rule-providers` 可选内联展开</li>
+<li>策略组 ↔ 应用双向穿透：策略组卡片直接展示通过默认出口或细则引用该组的全部应用程序及其协同模式徽标</li>
+</ul>
+<h3>Vela 1.1.0 · build 78</h3>
+<ul>
+<li>性能回退已修复（应用程序页）：应用图标改为异步缓存加载。连续快速滚动 503 个应用时，build 78 的滚动手势 CPU 消耗为 3.39–3.54 核心秒，build 77 为 5.08–5.91 核心秒（下降约 35%）；滚动停止后立即回落</li>
+<li>后台 CPU 占用大幅下降：应用置于后台静置后，build 78 约占 12.6% 单核（3 轮实测 10.3%–14.6%），build 77 约占 68.8% 单核（65.3%–70.6%），下降约 80%</li>
+<li>原生应用策略不再跳回旧出口：给某个 App 改默认出口并保存后，等待 10 秒、再切换页面返回，出口仍保持为新值（此前会被后台刷新覆盖成旧策略）</li>
+<li>节点与策略组列表改为 O(1) 索引：策略组不再逐个遍历全部规则，节点／策略组页面的渲染开销随规模线性下降</li>
+<li>新增「关于 Vela」页面：完整介绍产品定位与四项核心能力（原生低耗全量隧道、可视化分流与按应用锁定、Velaer 智能规则助手、实时活动监控与快速分流），并给出开发者信息（开发者 Aw · wangbang@outlook.com，支持一键复制邮箱与直接发邮件）</li>
+<li>开源许可透明化：关于页内置可折叠的开源致谢与许可声明（Vela 采用 GNU General Public License v3.0，致谢 Sparkle（MIT）与 Lottie（Apache 2.0）等第三方组件）</li>
+<li>全量界面文案润色：概览、活动、Velaer、节点、应用程序、规则、设备、设置、菜单栏与首次启动引导统一为更易懂的用户语言；设置页改为一页卡片式分区入口，主窗口侧栏可折叠，概览页流量统计新增「按策略」维度</li>
+</ul>
+<p>—— 本次 1.1.0 系列还包含（build 76 起）——</p>
+<ul>
+<li>隧道连接稳定性加固：重做连接状态机，启动隧道不再长时间卡在「正在连接…」；失败时如实给出原因，不再停在无反馈的等待态</li>
+<li>新增「隧道稳定性自检与一键修复」（诊断页）：一次排查系统扩展激活态、重复 VPN 配置、其他 VPN 冲突、目录权限与系统断开记录，出错时可一键复位并重连；概览页告警条旁也提供「打开扩展设置」直达入口</li>
+<li>新增原生全量应用扫描器：递归扫描全部 .app（含「应用程序」下的嵌套子目录，如 Adobe Bridge / Photoshop / Setapp / JetBrains），并覆盖 ~/Applications、CoreServices、Spotlight 索引与当前运行的 GUI 应用；使用 macOS 本地化显示名，支持中英文双语搜索（搜「终端」或「Terminal」都能命中），并可手动指定 .app 路径补录</li>
+<li>Velaer 修复：全量策略审计不再因请求体过大触发 HTTP 413 —— 本地策略输出改为紧凑格式，请求体设硬预算（消息 56KB / 紧急压缩 24KB / 单次工具输出 20KB），网关仍回 413 时自动激进压缩并重试一次；超限时给出明确提示而非泛化报错</li>
+<li>性能优化：窗口失焦或空闲时自动降频轮询（概览页前台 10s / 后台 20s，规则统计、应用列表与策略列表按更长周期后台刷新），极光背景改为 10fps 离屏合成，Lottie 动画加内存缓存并在不可见或开启「减少动态效果」时自动暂停</li>
+</ul>]]></description>
+        <pubDate>Thu, 10 Dec 2026 17:28:48 UTC</pubDate>
+        <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+        <sparkle:version>79</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v1.2.0-79/Vela-1.2.0-79.dmg" length="55471561" type="application/octet-stream" sparkle:edSignature="vkr/M1tr2DAMFkuurMm/UZFw9eoiXfpX7Enzqfa7oOJ0/iUjrxDGZwi+G4yuMRjK1dnle7qKipxbZ6wMCpZABw=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 1.1.0 (78)</title>
         <description><![CDATA[<h3>Vela 1.1.0 · build 78</h3>
 <ul>
