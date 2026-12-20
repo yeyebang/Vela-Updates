@@ -5,6 +5,96 @@
         <link>https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml</link>
         <description>Vela for macOS 更新通道</description>
     <item>
+        <title>Version 1.2.0 (91)</title>
+        <description><![CDATA[<h3>Vela 1.2.0 · build 91</h3>
+<ul>
+<li>修复策略组混入「订阅节点池」的显示异常：mihomo 内部会把每个策略组（如 AdobeAI / ChatGPT / Gemini / default 等）包装为 Compatible 类型 provider，在节点枚举、测速、刷新与出口探测中统一跳过 P.Compatible 内部包装，使「订阅节点池」仅展示真正的订阅源</li>
+</ul>
+<h3>Vela 1.2.0 · build 90</h3>
+<ul>
+<li>订阅节点常态化与容错升级：已拉取的订阅节点优先由本地缓存文件常驻加载，刷新失败或远端返回空列表（含 503 / 超时）时严禁覆盖或清空原有节点，且不再在已有可用节点的订阅卡片上长期挂着报错横幅；仅在可关闭的刷新提示中告知「已保留原有 N 个节点」</li>
+<li>修复跨订阅同名节点互相覆盖的缺陷：内核节点去重键改为「订阅名 + 节点名」并固定排序输出，避免两个订阅同时包含同名节点（如 CF 官方优选1..8）时其中一份被吞并显示为空订阅</li>
+<li>新增「节点管理」统一入口：在节点页右上角新增「节点管理」弹窗，集中管理「自建节点」（查看协议、地址、跳板与一键删除，并支持节点卡片右键删除）与「订阅源」（查看节点数与更新时间、编辑订阅名称/URL/更新间隔、全部更新与删除），新增 POST /api/proxies/delete 与 POST /api/providers/update 接口</li>
+</ul>
+<h3>Vela 1.2.0 · build 89</h3>
+<ul>
+<li>新增「按应用 / 智能策略组锁定真实落地国家地区」：自动通过各节点自身出站探测真实落地国家（解决 Cloudflare Anycast 优选节点入口 IP 与真实出口国家不一致且节点名无地区标识的问题），智能策略组启用 region 锁定后仅从真实出口属于该地区的节点中择优，绝不跨区漂移或回落</li>
+<li>应用策略一键锁定国家与防踩坑优化：在「应用程序」页可一键将 Gemini 等桌面应用锁定至美国（或其他国家/地区），自动绑定「地区锁定·&lt;国家&gt;」智能组并切换为「整应用强制锁定」；新建应用策略默认采用锁定模式，并对「细则优先 + 继承通用层」无子规则却指定默认出口的误配给出醒目警告与一键切换按钮</li>
+<li>补齐 macOS Gemini 桌面客户端流式对话域名规则：新增 robinfrontend-pa.googleapis.com、signaler-pa.googleapis.com、proactivebackend-pa.googleapis.com 与 alkalimakersuite-pa.clients6.google.com 精确规则指向 Gemini 策略组，避免被 googleapis.com 泛规则劫持至不稳定节点</li>
+<li>历史测速地址运行时自动升级：智能策略组与节点组运行期自动将旧配置中的明文 http://www.gstatic.com/generate_204 升级为 HTTPS 探测地址</li>
+</ul>
+<h3>Vela 1.2.0 · build 88</h3>
+<ul>
+<li>节点测速可靠性修复：默认测速地址升级为 HTTPS（https://www.gstatic.com/generate_204）并自动迁移旧版明文 HTTP 偏好，彻底避免 unified-delay 两次 HEAD 请求在 Cloudflare 优选节点上撞上超时；默认超时放宽至 8 秒；修复轮询按总数提前截断的问题，超时标签悬停可查看真实报错原因</li>
+<li>活动页清空搜索卡顿根治：新增搜索防抖（清空立即生效）与筛选/排序结果缓存，消除单帧重复遍历 2,000 条记录与临时数组分配；清空搜索或切换筛选时直接重置 Table 并禁用隐式动画，绕开 NSTableView 千行增量 Diff 导致的长时间卡死；默认展示最新 500 条并支持一键展开全部，实时网速独立渲染</li>
+</ul>
+<h3>Vela 1.2.0 · build 87</h3>
+<ul>
+<li>Fake-IP 持久化与 QUIC 嗅探补齐：启用 profile.store-fake-ip 将映射持久化至 cache.db（消除 1,000 条内存 LRU 淘汰引发的静默断流），并为 sniffer 补充 QUIC（443 / 8443）嗅探</li>
+<li>内置旗舰策略默认屏蔽 QUIC（UDP 443）：避免 Google / Gemini 等客户端通过 Alt-Svc 升级 HTTP/3 后在代理链路上断流，使其自动回落到稳定的 TCP / HTTP2</li>
+<li>切节点精准断开旧连接与智能组防抖：手动切组及智能策略组实际切换节点后，立即关闭受影响策略组的旧长连接，让客户端在原进程内无感重连新节点而无需重启软件；智能组存活探测改为连续 2 次失败后再触发全量重评</li>
+<li>隧道路径感知与 IPv6 路由修正：NE 默认网络路径变化改用 NWPath.isEqual(to:) 完整比较，修复切换网络后漏清理残留连接的问题；改为按 general.ipv6 配置决定是否接管 IPv6 默认路由，避免 ipv6: false 时形成黑洞</li>
+</ul>
+<h3>Vela 1.2.0 · build 86</h3>
+<ul>
+<li>隐私与安全加固：本地控制面与 Velaer 全面停止明文回传或持久化 API Key；订阅拉取报错自动脱敏隐藏 token/URL 参数；修复规则校验与冷链存储按日自动清理过期日志，避免磁盘无限膨胀</li>
+<li>概览页升级：顶部状态卡展示完整活跃路由链路，模式切换新增行内加载态与超时保护；底部内核工程诊断（PID / configHash）默认折叠，空态文案更清晰</li>
+<li>活动页与快速分流升级：按进程视图的连接明细按「目标 + 策略链」自动聚合（显示 ×N 徽标并支持展开查看原始连接与命中规则）；快速分流默认选中更安全的「精确域名」，切换主域名后缀时实时提示受影响的子域名数量</li>
+<li>规则与策略管理优化：删除规则方案新增二次确认弹窗；命中统计页明确标注「引擎生效规则」口径说明；应用专属规则描述细化至应用名与具体匹配项，便于排查命中记录</li>
+<li>Velaer 交互打磨：离开页面自动收起模型配置抽屉，空态副标题实时同步本地快照份数，异常报错旁新增「重试上一步」按钮；同步修复命令行激活系统扩展报错时未退出的缺陷</li>
+</ul>
+<h3>Vela 1.2.0 · build 83</h3>
+<ul>
+<li>修复出口 IP 探测在 NE 模式下误走物理网卡直连、显示本机国内 IP 的问题：探测改为在引擎进程内直接经当前生效的策略拨号（Global 兜底 / GLOBAL），不再依赖本地 HTTP 代理端口与规则分流；直连模式才走直连探测</li>
+<li>出口 IP 缓存修复：探测失败不再写入缓存，「刷新」会强制清空缓存重新取；NE 已连接但主 App 内核尚未接管时跳过本次拉取，避免把直连测出的本机 IP 写入缓存并停留数分钟</li>
+</ul>
+<h3>Vela 1.2.0 · build 82</h3>
+<ul>
+<li>修复 macOS 策略组编辑无法保存的问题：后端 YAML 块解析现已兼容按字母序输出的配置（如 include-all: true / exclude-filter 排在 name: 前面的旗舰策略组），保存时不再误报「成员未声明」且完整保留筛选与全量纳入字段，支持编辑静态成员为空的 include-all 策略组</li>
+<li>修复 macOS 策略组编辑弹窗左右被裁切的问题：统一弹窗尺寸避免标题与「保存」按钮溢出，并将保存错误提示固定显示在底部按钮栏上方以便即时查看</li>
+<li>优化策略组成员与跳板策略候选项：过滤运行期订阅节点，避免误选不可写回静态配置的节点导致保存失败</li>
+</ul>
+<h3>Vela 1.2.0 · build 81</h3>
+<ul>
+<li>测速延迟口径统一为「真实往返延迟」：启用 mihomo unified-delay，剔除首次 TCP + TLS 握手开销，与 Clash/Mihomo 生态及 Quantumult X 右栏显示口径一致 —— 不再把 3~5 个 RTT 叠成 1000ms+ 的假延迟</li>
+<li>批量测速并发上限从 32 降到 6：避免瞬间发起过多冷握手导致上行拥塞、TCP 丢包重传或 Cloudflare 优选节点边缘限流，从根上消除批量测速时的尖峰与假超时</li>
+<li>内置旗舰分流策略（零外部依赖开箱版）：国内外全媒体 / AI / 电商 / 生活 / Adobe 分流规则随 App 一同内置 —— 测速组不再混入 DIRECT，不覆盖原生 DNS，不依赖任何外部 rule-providers，大陆兜底走 GeoIP 且不再附加 no-resolve</li>
+<li>策略方案库默认提供该旗舰策略，标准与旗舰两套作用域共用同一份内置规则；官网同步提供同一份策略文件</li>
+</ul>
+<h3>Vela 1.2.0 · build 80</h3>
+<ul>
+<li>订阅删除与状态回传落地：控制面新增订阅删除接口，删除订阅时同步从生效配置与策略组引用中清理残留节点；订阅刷新改为「手动同步 + 空闲轮询」两路并行，刷新失败按订阅逐条回传错误，节点页不再只有笼统的失败提示</li>
+<li>应用策略协同模式口径统一为「细则优先（extend）/ 整应用锁定（override）/ 完全跟随通用层（follow）」三种，跨端与配置读写使用同一套取值，粘贴完整 URL 时自动提取主机域名再匹配</li>
+<li>双层策略协同引擎（应用层 ↔ 通用层）：应用程序专属策略新增三种协同模式 ——「细则优先 + 继承通用层」（先走应用细则、再复用通用层规则、仍未命中时优先走应用专属兜底）、「整应用强制锁定」（跳过通用层业务规则，同时为回环与局域网地址保留直连安全兜底）与「完全跟随通用层」；自动合并去重旧版同应用重复作用域，粘贴完整 URL 时自动提取主机域名</li>
+<li>Shadowrocket 风格多规则方案切换（底层节点池共用）：策略中心顶部新增规则方案切换栏，支持从「标准日常 / 极简空白」模板新建方案、重命名、删除与一键切换，并自动同步当前所有节点与订阅链接，可选继承并语义对齐本机已配置的应用策略</li>
+<li>第三方策略智能无损导入 v2（Surge / Quantumult X / Shadowrocket / Clash / .list）：导入时自动识别桌面 GUI 应用规则并升维归类至第二层「应用程序」（同时保留 curl/git/ssh 等 CLI 工具在通用层并支持手动退回）；支持独立规则套与合并模式下的外部策略名交互映射（含一键新建同名组）、两列/单列 `.list` 目标规则选组与远程 `rule-providers` 可选内联展开</li>
+<li>策略组 ↔ 应用双向穿透：策略组卡片直接展示通过默认出口或细则引用该组的全部应用程序及其协同模式徽标</li>
+</ul>
+<h3>Vela 1.1.0 · build 78</h3>
+<ul>
+<li>性能回退已修复（应用程序页）：应用图标改为异步缓存加载。连续快速滚动 503 个应用时，build 78 的滚动手势 CPU 消耗为 3.39–3.54 核心秒，build 77 为 5.08–5.91 核心秒（下降约 35%）；滚动停止后立即回落</li>
+<li>后台 CPU 占用大幅下降：应用置于后台静置后，build 78 约占 12.6% 单核（3 轮实测 10.3%–14.6%），build 77 约占 68.8% 单核（65.3%–70.6%），下降约 80%</li>
+<li>原生应用策略不再跳回旧出口：给某个 App 改默认出口并保存后，等待 10 秒、再切换页面返回，出口仍保持为新值（此前会被后台刷新覆盖成旧策略）</li>
+<li>节点与策略组列表改为 O(1) 索引：策略组不再逐个遍历全部规则，节点／策略组页面的渲染开销随规模线性下降</li>
+<li>新增「关于 Vela」页面：完整介绍产品定位与四项核心能力（原生低耗全量隧道、可视化分流与按应用锁定、Velaer 智能规则助手、实时活动监控与快速分流），并给出开发者信息（开发者 Aw · wangbang@outlook.com，支持一键复制邮箱与直接发邮件）</li>
+<li>开源许可透明化：关于页内置可折叠的开源致谢与许可声明（Vela 采用 GNU General Public License v3.0，致谢 Sparkle（MIT）与 Lottie（Apache 2.0）等第三方组件）</li>
+<li>全量界面文案润色：概览、活动、Velaer、节点、应用程序、规则、设备、设置、菜单栏与首次启动引导统一为更易懂的用户语言；设置页改为一页卡片式分区入口，主窗口侧栏可折叠，概览页流量统计新增「按策略」维度</li>
+</ul>
+<p>—— 本次 1.1.0 系列还包含（build 76 起）——</p>
+<ul>
+<li>隧道连接稳定性加固：重做连接状态机，启动隧道不再长时间卡在「正在连接…」；失败时如实给出原因，不再停在无反馈的等待态</li>
+<li>新增「隧道稳定性自检与一键修复」（诊断页）：一次排查系统扩展激活态、重复 VPN 配置、其他 VPN 冲突、目录权限与系统断开记录，出错时可一键复位并重连；概览页告警条旁也提供「打开扩展设置」直达入口</li>
+<li>新增原生全量应用扫描器：递归扫描全部 .app（含「应用程序」下的嵌套子目录，如 Adobe Bridge / Photoshop / Setapp / JetBrains），并覆盖 ~/Applications、CoreServices、Spotlight 索引与当前运行的 GUI 应用；使用 macOS 本地化显示名，支持中英文双语搜索（搜「终端」或「Terminal」都能命中），并可手动指定 .app 路径补录</li>
+<li>Velaer 修复：全量策略审计不再因请求体过大触发 HTTP 413 —— 本地策略输出改为紧凑格式，请求体设硬预算（消息 56KB / 紧急压缩 24KB / 单次工具输出 20KB），网关仍回 413 时自动激进压缩并重试一次；超限时给出明确提示而非泛化报错</li>
+<li>性能优化：窗口失焦或空闲时自动降频轮询（概览页前台 10s / 后台 20s，规则统计、应用列表与策略列表按更长周期后台刷新），极光背景改为 10fps 离屏合成，Lottie 动画加内存缓存并在不可见或开启「减少动态效果」时自动暂停</li>
+</ul>]]></description>
+        <pubDate>Sun, 20 Dec 2026 04:30:33 UTC</pubDate>
+        <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+        <sparkle:version>91</sparkle:version>
+        <enclosure url="https://github.com/yeyebang/Vela-Updates/releases/download/v1.2.0-91/Vela-1.2.0-91.dmg" length="56105431" type="application/octet-stream" sparkle:edSignature="5OIJ2+jQmgguhxONcpJ7GDcsLyubP/aQELpP8Qa3JPTVvQG9mte2miCryJbHobJLONkTcc83FGa6kQfzFVXaAQ=="/>
+        <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+    </item>
+    <item>
         <title>Version 1.2.0 (90)</title>
         <description><![CDATA[<h3>Vela 1.2.0 · build 90</h3>
 <ul>
