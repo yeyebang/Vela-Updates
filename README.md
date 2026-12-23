@@ -1,35 +1,33 @@
-# Vela for macOS — 官方发布与更新通道
+# Vela for macOS
 
-本仓库为 **Vela for macOS** 的官方公开分发与自动更新通道，提供经 Apple Developer ID 签名与 Apple 公证（Notarized）的正式版安装包（`.dmg`）以及 Sparkle 自动更新索引（`appcast.xml`）。
+**为 Mac 打造的原生智能分流客户端**
 
-## 关于 Vela
+简洁、稳定、开箱即用。不用折腾复杂的配置文件，也能把电脑上每个软件的网络走线管得明明白白。
 
-Vela 是一款面向 Apple 生态的原生规则型网络代理与流量诊断客户端，基于 Apple 原生 `NetworkExtension` 框架与 [mihomo](https://github.com/metacubex/mihomo) 内核构建，提供应用级精细分流、可视化规则编排、实时连接观测与 Velaer 智能规则助手。
+## 为什么选择 Vela
 
-- **仅提供客户端软件**：Vela 不内置、不提供、不推荐任何代理节点或订阅服务，用户需自行配置合规的网络服务。
-- **平台支持**：macOS（Apple Silicon，M 系列芯片）。
+- **按软件独立分流**
+  想让浏览器、AI 工具、聊天软件各走各的线路？直接按应用设置，互不干扰；还可以保存多套规则方案随时切换。
+- **老配置一键搬家**
+  支持直接导入 Clash、Surge、Shadowrocket、Quantumult X 等常见配置与订阅链接，无缝过渡，不用从头整理。
+- **连接情况一目了然**
+  随时查看每个软件正在连接哪些网站、走了哪条线路；遇到某个网站打不开或变慢，点一下「快速分流」就能立刻调整。
+- **内置 AI 规则助手（Velaer）**
+  不会写规则也没关系，直接用自然语言说出你的想法，由助手帮你检查、整理并优化规则；每次修改都会自动备份，随时一键还原。
+- **省心且稳定**
+  节点按真实出口地区识别与锁定，订阅刷新失败时自动保留原有可用节点，内置一键网络自检与修复。
 
 ## 下载与安装
 
-1. 前往本仓库右侧 [**Releases**](https://github.com/yeyebang/Vela-Updates/releases) 页面，下载最新版本的 `Vela-x.x.x-xx.dmg`。
-2. 双击打开 `.dmg`，将 **Vela** 拖入「应用程序（Applications）」文件夹。
-3. 首次启动并开启隧道时，按系统提示前往 **系统设置 → 通用 → 登录项与扩展 → 网络扩展** 允许 **Vela Tunnel** 启用。
+> 适用于 Apple Silicon（M1 / M2 / M3 / M4 系列芯片）的 Mac。
 
-## 自动更新与完整性校验
+1. 点击页面右侧 [**Releases**](https://github.com/yeyebang/Vela-Updates/releases)，下载最新版本的 `Vela-xxx.dmg`。
+2. 双击打开安装包，将 **Vela** 拖入「应用程序」文件夹。
+3. 首次打开并启动连接时，按 macOS 提示在「系统设置」中允许 Vela 启用网络扩展即可开始使用。
 
-- **Sparkle 自动更新**：安装后的 Vela 会通过本仓库的 `appcast.xml` 自动检查新版本，你也可以随时在应用菜单栏或「设置」中手动检查更新。
-- **更新源地址**：`https://raw.githubusercontent.com/yeyebang/Vela-Updates/main/appcast.xml`
-- **双重安全校验**：所有正式版 `.dmg` 均经过 Apple 官方公证并订书（Stapled），同时附带 Sparkle EdDSA 数字签名，客户端在安装更新前会自动校验文件完整性。
+**安全与更新**：所有正式版安装包均已通过 Apple 官方安全公证，可放心安装；应用内支持自动检查与一键更新，如需回退旧版本，也可以在 [Releases](https://github.com/yeyebang/Vela-Updates/releases) 中直接下载历史版本覆盖安装。
 
-## 历史版本与问题反馈
+## 使用须知
 
-- **版本回退**：[Releases](https://github.com/yeyebang/Vela-Updates/releases) 页面保留历代正式版本，如需回退可下载对应版本的 `.dmg` 覆盖安装。
-- **反馈与建议**：使用过程中如遇到安装、更新或功能问题，欢迎在本仓库提交 [Issue](https://github.com/yeyebang/Vela-Updates/issues)，并尽量附上 macOS 版本号与 Vela 版本号（可在「关于 Vela」查看）。
-
-## 开源许可与致谢
-
-Vela 采用 **GNU General Public License v3.0（GPL-3.0）** 许可协议。感谢以下开源项目：
-
-- [mihomo](https://github.com/metacubex/mihomo)（GPL-3.0）
-- [Sparkle](https://github.com/sparkle-project/Sparkle)（MIT）
-- [Lottie](https://github.com/airbnb/lottie-ios)（Apache-2.0）
+- Vela 仅提供客户端软件本身，**不内置、不提供任何代理节点或网络服务**，请自行配置合法合规的订阅或节点。
+- 使用中遇到任何问题或有功能建议，欢迎在上方 [**Issues**](https://github.com/yeyebang/Vela-Updates/issues) 反馈，附带你的 macOS 与 Vela 版本号会更方便定位。
